@@ -7,7 +7,7 @@
 <p align="center"><em>Personal finance and shared expenses app</em></p>
 
 <p align="center">
-  <a href="LINK_DO_NETLIFY"><strong>🔗 Abrir o Carteira</strong></a>
+  <a href="https://usecarteira.netlify.app"><strong>🔗 Abrir o Carteira</strong></a>
 </p>
 
 <p align="center">
@@ -29,7 +29,7 @@
 
 ## De onde veio
 
-O Carteira nasceu como o trabalho final da disciplina **Tópicos Especiais**, no Técnico em Informática Integrado ao Ensino Médio do IFPR – Campus Cascavel, feito em dupla com Emanuella Bedim Zaniolo. A proposta era um app de controle financeiro em React Native com Firebase, seguindo o modelo do projeto visto em aula.
+O Carteira nasceu como o trabalho final da disciplina **Tópicos Especiais da Informática**, no Técnico em Informática Integrado ao Ensino Médio do IFPR – Campus Cascavel, feito em dupla com Emanuella Bedim Zaniolo. A proposta era um app de controle financeiro em React Native com Firebase.
 
 Depois da entrega, **eu continuei o projeto por conta própria** e transformei o trabalho num app para usar no dia a dia. Nessa segunda versão:
 - refiz o modelo de dados, que tinha um limite escondido de 30 categorias;
@@ -59,7 +59,7 @@ Depois da entrega, **eu continuei o projeto por conta própria** e transformei o
 
 ## Como usar
 
-1. Acesse o **[Carteira](LINK_DO_NETLIFY)** pelo celular ou pelo computador.
+1. Acesse **[usecarteira.netlify.app](https://usecarteira.netlify.app)** pelo celular ou pelo computador.
 2. Crie uma conta com nome, e-mail e senha. Ela já vem com categorias prontas (todas editáveis).
 3. Cadastre suas contas (banco, poupança, carteira) e comece a lançar pelo botão **+**.
 4. Para dividir gastos, crie um perfil compartilhado (por exemplo, "Casa") e convide a outra pessoa pelo e-mail.
