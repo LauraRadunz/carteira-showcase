@@ -7,7 +7,7 @@
 <p align="center"><em>Personal finance and shared expenses app</em></p>
 
 <p align="center">
-  <a href="https://usecarteira.netlify.app"><strong>🔗 Abrir o Carteira</strong></a>
+  <a href="https://carteira.zundralorbeer.workers.dev"><strong>🔗 Abrir o Carteira</strong></a>
 </p>
 
 <p align="center">
@@ -15,7 +15,7 @@
   <img src="https://img.shields.io/badge/Expo-SDK_51-000020?logo=expo&logoColor=white" alt="Expo SDK 51">
   <img src="https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white" alt="TypeScript">
   <img src="https://img.shields.io/badge/Firebase-Auth_+_Firestore-FFCA28?logo=firebase&logoColor=black" alt="Firebase">
-  <img src="https://img.shields.io/badge/deploy-Netlify-00C7B7?logo=netlify&logoColor=white" alt="Netlify">
+  <img src="https://img.shields.io/badge/deploy-Cloudflare-F38020?logo=cloudflare&logoColor=white" alt="Cloudflare">
   <img src="https://img.shields.io/badge/código-privado-lightgrey" alt="Código privado">
 </p>
 
@@ -25,7 +25,7 @@
 >
 > *This is a showcase repository: the source code is private. Below are the app's screens, features and design decisions, plus a link to use it.*
 
-> **English summary:** Carteira is a personal finance app (installable web app and mobile) for tracking accounts, credit cards and their bills, installments, recurring expenses, monthly budgets and savings goals. It also supports shared profiles (e.g. a household): each member pays with their own account and the app works out who owes whom. Built with React Native + Expo (TypeScript), Firebase Authentication and Cloud Firestore protected by tested security rules, deployed on Netlify. Light and dark themes. The interface is in Portuguese.
+> **English summary:** Carteira is a personal finance app (installable web app and mobile) for tracking accounts, credit cards and their bills, installments, recurring expenses, monthly budgets and savings goals. It also supports shared profiles (e.g. a household): each member pays with their own account and the app works out who owes whom. Built with React Native + Expo (TypeScript), Firebase Authentication and Cloud Firestore protected by tested security rules, deployed on Cloudflare. Light and dark themes. The interface is in Portuguese.
 
 ## De onde veio
 
@@ -59,7 +59,7 @@ Depois da entrega, **eu continuei o projeto por conta própria** e transformei o
 
 ## Como usar
 
-1. Acesse **[usecarteira.netlify.app](https://usecarteira.netlify.app)** pelo celular ou pelo computador.
+1. Acesse **[carteira.zundralorbeer.workers.dev](https://carteira.zundralorbeer.workers.dev)** pelo celular ou pelo computador.
 2. Crie uma conta com nome, e-mail e senha. Ela já vem com categorias prontas (todas editáveis).
 3. Cadastre suas contas (banco, poupança, carteira) e comece a lançar pelo botão **+**.
 4. Para dividir gastos, crie um perfil compartilhado (por exemplo, "Casa") e convide a outra pessoa pelo e-mail.
@@ -93,7 +93,7 @@ Depois da entrega, **eu continuei o projeto por conta própria** e transformei o
 
 **Conta e privacidade**
 - Ajuda dentro do app (botão **?**), com perguntas e respostas e busca
-- Login por e-mail e senha ou com Google
+- Login por e-mail e senha ou com Google (quem entrou com Google pode criar uma senha, para usar no app instalado do iPhone)
 - Olhinho para esconder os valores (ou abrir sempre escondido)
 - Tema claro, escuro ou automático
 - Instalável na tela inicial do celular (PWA)
@@ -106,7 +106,7 @@ flowchart LR
     U[Celular ou computador<br/>React Native + Expo] -- Auth --> A[Firebase<br/>Authentication]
     U -- tempo real --> F[(Cloud Firestore)]
     R[Regras de segurança] -. protegem .-> F
-    N[Netlify] -- entrega o app web --> U
+    N[Cloudflare] -- entrega o app web --> U
 ```
 
 - O app fala **direto com o Firestore**, sem servidor próprio. Quem decide o que cada pessoa pode ler e gravar são as **regras de segurança** do banco, escritas e versionadas junto com o código.
@@ -137,7 +137,7 @@ flowchart LR
 | Banco de dados | Cloud Firestore, com regras de segurança |
 | Instalável | PWA (manifesto + service worker) |
 | Testes | Vitest e testes das regras do Firestore no emulador, rodando no GitHub Actions |
-| Hospedagem | Netlify |
+| Hospedagem | Cloudflare (Workers, só arquivos estáticos) |
 
 ## Autora
 
