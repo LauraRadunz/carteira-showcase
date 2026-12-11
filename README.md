@@ -25,9 +25,18 @@
 >
 > *This is a showcase repository: the source code is private. Below are the app's screens, features and design decisions, plus a link to use it.*
 
-> **English summary:** Carteira is a personal finance app (web and mobile) for tracking accounts, expenses, monthly budgets and savings goals. It also supports shared profiles (e.g. a household): each member pays with their own account and the app works out who owes whom. Built with React Native + Expo (TypeScript), Firebase Authentication and Cloud Firestore protected by security rules, deployed on Netlify. Light and dark themes. The interface is in Portuguese.
+> **English summary:** Carteira is a personal finance app (installable web app and mobile) for tracking accounts, credit cards and their bills, installments, recurring expenses, monthly budgets and savings goals. It also supports shared profiles (e.g. a household): each member pays with their own account and the app works out who owes whom. Built with React Native + Expo (TypeScript), Firebase Authentication and Cloud Firestore protected by tested security rules, deployed on Netlify. Light and dark themes. The interface is in Portuguese.
 
-O Carteira começou como o trabalho final da disciplina Tópicos Especiais, feito em dupla. Depois do curso, eu reformulei o app para ele ser de fato usável no dia a dia: refiz o modelo de dados, escrevi as regras de segurança do banco, redesenhei a interface e coloquei no ar.
+## De onde veio
+
+O Carteira nasceu como o trabalho final da disciplina **Tópicos Especiais**, no Técnico em Informática Integrado ao Ensino Médio do IFPR – Campus Cascavel, feito em dupla com Emanuella Bedim Zaniolo. A proposta era um app de controle financeiro em React Native com Firebase, seguindo o modelo do projeto visto em aula.
+
+Depois da entrega, **eu continuei o projeto por conta própria** e transformei o trabalho num app para usar no dia a dia. Nessa segunda versão:
+- refiz o modelo de dados, que tinha um limite escondido de 30 categorias;
+- escrevi e testei as regras de segurança do banco;
+- criei a identidade visual nova, com tema claro e escuro;
+- acrescentei cartão de crédito com faturas, compras parceladas, gastos fixos, divisão em proporções, login com Google, ajuda dentro do app e instalação como aplicativo;
+- coloquei testes automáticos e publiquei o app.
 
 ## Telas
 
@@ -35,16 +44,16 @@ O Carteira começou como o trabalho final da disciplina Tópicos Especiais, feit
 
 <table>
   <tr>
-    <td align="center"><img src="docs/screenshots/inicio.png" width="200" alt="Tela inicial com saldo das contas, receitas e despesas do mês e gastos por grupo"><br><sub>Início</sub></td>
-    <td align="center"><img src="docs/screenshots/lancamentos.png" width="200" alt="Lista de lançamentos do mês agrupada por dia, com busca e filtros"><br><sub>Lançamentos</sub></td>
-    <td align="center"><img src="docs/screenshots/novo-lancamento.png" width="200" alt="Formulário de nova despesa com valor em destaque e categorias mais usadas"><br><sub>Novo lançamento</sub></td>
+    <td align="center"><img src="docs/screenshots/inicio.png" width="200" alt="Tela inicial com gastos fixos do mês para lançar, saldo das contas e fatura do cartão"><br><sub>Início</sub></td>
+    <td align="center"><img src="docs/screenshots/novo-lancamento.png" width="200" alt="Novo lançamento no cartão de crédito parcelado em 6 vezes"><br><sub>Compra parcelada no cartão</sub></td>
+    <td align="center"><img src="docs/screenshots/cartao.png" width="200" alt="Cartão de crédito com fatura atual, limite e faturas para pagar"><br><sub>Cartão de crédito</sub></td>
     <td align="center"><img src="docs/screenshots/orcamento.png" width="200" alt="Orçamento do mês com planejado e gasto por categoria"><br><sub>Orçamento</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="docs/screenshots/divisao.png" width="200" alt="Divisão de gastos de um perfil compartilhado mostrando quem deve para quem"><br><sub>Divisão de gastos</sub></td>
-    <td align="center"><img src="docs/screenshots/metas.png" width="200" alt="Metas com barra de progresso e sugestão de quanto guardar por mês"><br><sub>Metas</sub></td>
-    <td align="center"><img src="docs/screenshots/inicio-escuro.png" width="200" alt="Tela inicial no tema escuro"><br><sub>Tema escuro</sub></td>
-    <td align="center"><img src="docs/screenshots/lancamentos-escuro.png" width="200" alt="Lista de lançamentos no tema escuro"><br><sub>Tema escuro</sub></td>
+    <td align="center"><img src="docs/screenshots/gastos-fixos.png" width="200" alt="Lista de gastos fixos com o status de cada um no mês"><br><sub>Gastos fixos</sub></td>
+    <td align="center"><img src="docs/screenshots/divisao.png" width="200" alt="Divisão de gastos personalizada (60/40) mostrando quem deve para quem"><br><sub>Divisão 60/40</sub></td>
+    <td align="center"><img src="docs/screenshots/ajustes.png" width="200" alt="Ajustes com aviso de orçamento, gastos fixos, conta padrão e tema"><br><sub>Ajustes</sub></td>
+    <td align="center"><img src="docs/screenshots/tema-escuro.png" width="200" alt="Tela do cartão de crédito no tema escuro"><br><sub>Tema escuro</sub></td>
   </tr>
 </table>
 
@@ -59,26 +68,36 @@ O Carteira começou como o trabalho final da disciplina Tópicos Especiais, feit
 
 **Dia a dia**
 - Botão **+** em qualquer tela para lançar um gasto ou uma entrada
-- Valor com máscara de dinheiro, categorias mais usadas primeiro, atalhos Hoje/Ontem e última conta já marcada
-- Lista por mês, agrupada por dia, com busca em todos os meses e filtros por tipo e conta
-- Tocar num lançamento abre a edição (o excluir fica lá dentro)
+- Valor com máscara de dinheiro, categorias mais usadas primeiro, atalhos Hoje/Ontem e a conta já marcada
+- Compras parceladas: uma parcela por mês, cada uma na fatura certa
+- Gastos fixos (aluguel, internet, salário): todo mês aparecem no Início para lançar com um toque, ou pular
+- Lista por mês, agrupada por dia, com busca em todos os meses, filtros e exportação para planilha
+- Desfazer ao excluir
 
-**Contas e planejamento**
+**Contas e cartões**
 - Contas com saldo calculado: saldo inicial + receitas − despesas ± transferências
-- Transferências entre as próprias contas
-- Orçamento por mês e categoria, com planejado × gasto e "copiar do mês anterior"
-- Metas que acompanham o saldo de uma conta ou um valor informado, com sugestão de quanto guardar por mês
+- Cartão de crédito com fechamento, vencimento e limite. Mostra as faturas para pagar, as próximas (parcelas) e as pagas
+- "Pagar fatura": o dinheiro sai da conta só quando a fatura é paga
+
+**Planejamento**
+- Orçamento por mês e categoria, com "copiar do mês anterior"
+- Aviso opcional quando a categoria chega a 80%, 90% ou 100% do planejado
+- Metas com sugestão de quanto guardar por mês
+- Gráfico dos últimos 6 meses e gastos por grupo
 
 **Gastos divididos**
 - Perfis compartilhados por convite de e-mail
-- Cada pessoa paga com a própria conta, e o gasto sai do saldo dela
+- Divisão igual ou em proporções (ex.: 60/40)
 - Cálculo de quem deve para quem, resumido em poucos pagamentos
-- Registro do pagamento: quem pagou lança, quem recebeu confirma e escolhe a conta de destino
+- Registro do pagamento: quem pagou lança, quem recebeu confirma
 
-**Interface**
+**Conta e privacidade**
+- Ajuda dentro do app (botão **?**), com perguntas e respostas e busca
+- Login por e-mail e senha ou com Google
+- Olhinho para esconder os valores (ou abrir sempre escondido)
 - Tema claro, escuro ou automático
-- Funciona no navegador do celular e do computador, e no app Expo
-- Cache local: as telas abrem na hora, mesmo com internet lenta
+- Instalável na tela inicial do celular (PWA)
+- Excluir a conta e todos os dados
 
 ## Como funciona
 
@@ -103,6 +122,8 @@ flowchart LR
 - esse e-mail foi **confirmado**. Sem isso, alguém poderia criar uma conta com o e-mail de outra pessoa e "pegar" o convite dela;
 - a pessoa está adicionando apenas a si mesma ao perfil.
 
+**Cartão de crédito de verdade.** O gasto no cartão conta no orçamento no mês da compra, mas só sai da conta quando a fatura é paga. Pagar a fatura é uma transferência da conta para o cartão, e os pagamentos quitam as faturas da mais antiga para a mais nova. As regras (em qual fatura cai cada compra, fechamento no dia 31 em fevereiro…) têm testes automáticos.
+
 **Quem pagou não muda.** Num perfil compartilhado, qualquer membro pode corrigir um gasto, mas nunca trocar quem pagou nem a conta usada. Na primeira versão, editar um gasto fazia o pagador virar quem estava editando, e isso desequilibrava a divisão.
 
 ## Tecnologias
@@ -112,8 +133,10 @@ flowchart LR
 | App | React Native 0.74 + Expo SDK 51 + Expo Router |
 | Linguagem | TypeScript |
 | Web | react-native-web, exportado como SPA |
-| Autenticação | Firebase Authentication (e-mail e senha, confirmação de e-mail, recuperação de senha) |
+| Autenticação | Firebase Authentication (e-mail e senha, Google, confirmação de e-mail, recuperação de senha) |
 | Banco de dados | Cloud Firestore, com regras de segurança |
+| Instalável | PWA (manifesto + service worker) |
+| Testes | Vitest e testes das regras do Firestore no emulador, rodando no GitHub Actions |
 | Hospedagem | Netlify |
 
 ## Autora
